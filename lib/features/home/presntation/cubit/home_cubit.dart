@@ -18,6 +18,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/utils/app_enums.dart';
+import '../../../../core/utils/permission_helper.dart';
 import '../../../dispensing_items/data/models/dispensing_items_model.dart';
 part 'home_state.dart';
 
@@ -319,6 +320,17 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   Future<void> exportDatabase() async {
+    final hasPermission = await PermissionHelper.handleStoragePermission();
+    if (!hasPermission) {
+      emit(
+        state.copyWith(
+          status: HomeStatus.exportDatabaseFailure,
+          errorMessage: 'تم رفض إذن الوصول إلى التخزين',
+        ),
+      );
+      return;
+    }
+
     emit(
       state.copyWith(status: HomeStatus.exportDatabaseLoading, progress: 0.0),
     );
@@ -604,6 +616,17 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   void importDatabase() async {
+    final hasPermission = await PermissionHelper.handleStoragePermission();
+    if (!hasPermission) {
+      emit(
+        state.copyWith(
+          status: HomeStatus.importDatabaseFailure,
+          errorMessage: 'تم رفض إذن الوصول إلى التخزين',
+        ),
+      );
+      return;
+    }
+
     try {
       print('>>> [importDatabase] Opening file picker...');
       final result = await FilePickerPlatform.instance.pickFiles(
@@ -771,9 +794,7 @@ class HomeCubit extends Cubit<HomeState> {
       for (final doc in querySnapshot.docs) {
         batch.delete(doc.reference);
       }
-      print('before commit ====================');
        batch.commit();
-      print('after commit ====================');
       // Optional: Add a short delay to avoid frequent requests
       await Future.delayed(const Duration(milliseconds: 100));
     }
