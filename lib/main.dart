@@ -9,6 +9,7 @@ import 'package:mess_app/core/shared_preferences/shared_preferences_manager.dart
 import 'config/l10n/app_localizations.dart';
 import 'config/routes/app_routes.dart';
 import 'core/utils/app_themes.dart';
+import 'core/utils/permission_helper.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -18,7 +19,7 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   FirebaseFirestore.instance.disableNetwork();
-  FirebaseFirestore.instance.settings= const Settings(
+  FirebaseFirestore.instance.settings = const Settings(
     persistenceEnabled: true,
     cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
   );
@@ -29,6 +30,7 @@ void main() async {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     return true;
   };
+  await PermissionHelper.handleStoragePermission();
   runApp(const MyApp());
 }
 
