@@ -16,7 +16,6 @@ class SettingsTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<HomeCubit, HomeState>(
       listener: (context, state) {
-        print("${state.status} ${state.progress}");
         if (state.status == HomeStatus.exportDatabaseLoading ||
             state.status == HomeStatus.importDatabaseLoading) {
           showDialog(
@@ -208,7 +207,7 @@ class SettingsTab extends StatelessWidget {
               ),
               FadeInUp(
                 duration: const Duration(milliseconds: 400),
-                delay: const Duration(milliseconds: 200),
+                delay: const Duration(milliseconds: 300),
                 child: CustomListTile(
                   title: 'تصدير قاعدة البيانات',
                   animatedIconPath: 'assets/json/money_animated_icon.json',
@@ -219,7 +218,7 @@ class SettingsTab extends StatelessWidget {
               ),
               FadeInUp(
                 duration: const Duration(milliseconds: 400),
-                delay: const Duration(milliseconds: 200),
+                delay: const Duration(milliseconds: 400),
                 child: CustomListTile(
                   title: 'استيراد قاعدة البيانات',
                   animatedIconPath: 'assets/json/money_animated_icon.json',
